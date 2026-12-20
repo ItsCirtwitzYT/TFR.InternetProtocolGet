@@ -20,10 +20,6 @@ if (-not $ManifestPath) {
     $ManifestPath = Join-Path $TargetDir "installed_manifest.json"
 }
 
-$EntryCommandMap = @{
-    "nanocorp.ipget" = @("commands\ipg.ps1")
-}
-
 Write-Host "Running uninstall for entry: '$EntryName' (target: '$TargetDir')" -ForegroundColor Cyan
 
 $filesToRemove = New-Object System.Collections.Generic.List[string]
@@ -44,15 +40,6 @@ if (Test-Path $ManifestPath) {
         }
     } catch {
         Write-Warning "Could not parse manifest at $ManifestPath"
-    }
-}
-
-if ($EntryName) {
-    $shortKey = ($EntryName -split '\.')[-1].ToLowerInvariant()
-    if ($EntryCommandMap.ContainsKey($shortKey)) {
-        foreach ($rel in $EntryCommandMap[$shortKey]) {
-            $filesToRemove.Add($rel)
-        }
     }
 }
 
